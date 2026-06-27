@@ -1,0 +1,194 @@
+# Fanpick subgraph schema — bscTestnet
+# Indexes: Factory, UserManagement, FanPoints, LiquidityPool (static)
+# and PlayerToken (dynamic template, one per created player).
+
+type Protocol @entity(immutable: false) {
+  "Singleton id = 'fanpick'"
+  id: ID!
+  totalUsers: BigInt!
+  totalDeposited: BigInt!
+  totalRedeemed: BigInt!
+  totalPlayers: BigInt!
+  totalLeaderboards: BigInt!
+  totalLeaderboardRewards: BigInt!
+  totalTrades: BigInt!
+}
+
+type User @entity(immutable: false) {
+  "Account address (lowercased hex)"
+  id: ID!
+  userId: BigInt!
+  referrer: User
+  registeredAt: BigInt!
+  registeredTx: Bytes!
+  directTeamCount: BigInt!
+  totalDeposited: BigInt!
+  totalRedeemed: BigInt!
+  depositCount: BigInt!
+  redeemCount: BigInt!
+  referralRewardReceived: BigInt!
+  referralClaimed: BigInt!
+  leaderboardRewardTotal: BigInt!
+  fanPoints: BigInt!
+  deposits: [Deposit!]! @derivedFrom(field: "user")
+  redeems: [Redeem!]! @derivedFrom(field: "user")
+  referralRewards: [ReferralReward!]! @derivedFrom(field: "referrer")
+  leaderboardRewards: [LeaderboardReward!]! @derivedFrom(field: "user")
+  trades: [Trade!]! @derivedFrom(field: "user")
+  playerTrades: [PlayerTrade!]! @derivedFrom(field: "user")
+}
+
+type Deposit @entity(immutable: true) {
+  id: ID!
+  user: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+type Redeem @entity(immutable: true) {
+  id: ID!
+  user: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+type ReferralReward @entity(immutable: true) {
+  id: ID!
+  "Trader whose activity generated the reward"
+  trader: User!
+  "Referrer who received the reward"
+  referrer: User!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type Leaderboard @entity(immutable: false) {
+  "Leaderboard contract address"
+  id: ID!
+  startTime: BigInt!
+  endTime: BigInt!
+  prizePool: BigInt!
+  createdAt: BigInt!
+  distributionRounds: BigInt!
+  recipientsTotal: BigInt!
+  rewards: [LeaderboardReward!]! @derivedFrom(field: "leaderboard")
+}
+
+type LeaderboardReward @entity(immutable: true) {
+  id: ID!
+  user: User!
+  leaderboard: Leaderboard!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type FanPointsDistribution @entity(immutable: true) {
+  id: ID!
+  user: User!
+  amount: BigInt!
+  defender: BigInt!
+  midfielder: BigInt!
+  forward: BigInt!
+  goalkeeper: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type FanPointsSpend @entity(immutable: true) {
+  id: ID!
+  user: User!
+  role: Int!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type Player @entity(immutable: false) {
+  "Player token address"
+  id: ID!
+  playerId: BigInt!
+  name: String!
+  symbol: String!
+  basePrice: BigInt!
+  maxMultiplier: BigInt!
+  referenceShares: BigInt!
+  ipoStart: BigInt!
+  ipoEnd: BigInt!
+  ipoCap: BigInt!
+  createdAt: BigInt!
+  paused: Boolean!
+  pool: Pool
+  totalBuys: BigInt!
+  totalSells: BigInt!
+  trades: [Trade!]! @derivedFrom(field: "player")
+  playerTrades: [PlayerTrade!]! @derivedFrom(field: "player")
+}
+
+type Pool @entity(immutable: false) {
+  "Player token address"
+  id: ID!
+  player: Player!
+  reserveToken: BigInt!
+  reservePickx: BigInt!
+  createdAt: BigInt!
+}
+
+enum TradeType {
+  BUY
+  SELL
+}
+
+"Pool-level trade from LiquidityPool Buy/Sell (rich: amounts + fees)."
+type Trade @entity(immutable: true) {
+  id: ID!
+  type: TradeType!
+  user: User!
+  player: Player!
+  pickxIn: BigInt!
+  tokenOut: BigInt!
+  tokenIn: BigInt!
+  pickxOut: BigInt!
+  fee: BigInt!
+  referral: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  txHash: Bytes!
+}
+
+"Token-level trade from PlayerToken BuyTokens/SellTokens (carries source)."
+type PlayerTrade @entity(immutable: true) {
+  id: ID!
+  type: TradeType!
+  user: User!
+  player: Player!
+  amount: BigInt!
+  pickxOut: BigInt!
+  "1 = PICKX, 2 = FanPoints (buys); 0 for sells"
+  source: Int!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type PackPurchase @entity(immutable: true) {
+  id: ID!
+  user: User!
+  packIds: [BigInt!]!
+  amount: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type PackOpen @entity(immutable: true) {
+  id: ID!
+  user: User!
+  packId: BigInt!
+  players: [Bytes!]!
+  timestamp: BigInt!
+  txHash: Bytes!
+}

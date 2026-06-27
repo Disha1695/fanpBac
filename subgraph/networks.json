@@ -1,0 +1,20 @@
+{
+  "chapel": {
+    "Factory": {
+      "address": "0x5AE05311B879b47A48403A73a3FF551b4860D47D",
+      "startBlock": 112560000
+    },
+    "UserManagement": {
+      "address": "0x52935DF7174c88f4FB6c688399f6647C1e98efC6",
+      "startBlock": 112560000
+    },
+    "FanPoints": {
+      "address": "0xAb4e8acc61789d7094Eed0C6Fa167Ab1B2574b77",
+      "startBlock": 112560000
+    },
+    "LiquidityPool": {
+      "address": "0xF712D35d5a7F4005983e5c1F2eb7eA01104cC510",
+      "startBlock": 112560000
+    }
+  }
+}

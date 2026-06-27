@@ -1,0 +1,23 @@
+CREATE TABLE `tbl_match_players` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `match_key` varchar(100) NOT NULL,
+  `player_team_key` varchar(500) DEFAULT NULL,
+  `player_key` varchar(100) DEFAULT NULL,
+  `player_name` varchar(500) DEFAULT NULL,
+  `players_fullname` varchar(500) DEFAULT NULL,
+  `player_seasonal_role` varchar(500) DEFAULT NULL,
+  `playing_xi` tinyint(1) NOT NULL DEFAULT '0',
+  `identified_roles_batsman` varchar(500) DEFAULT NULL,
+  `identified_roles_bowler` varchar(500) DEFAULT NULL,
+  `identified_roles_keeper` varchar(500) DEFAULT NULL,
+  `compitition_id` varchar(50) DEFAULT NULL,
+  `team_id` varchar(500) NOT NULL DEFAULT ' ',
+  `competition_game_format` varchar(100) DEFAULT NULL,
+  `sport_type` varchar(50) NOT NULL DEFAULT 'FOOTBALL',
+  `Update_Manual` tinyint NOT NULL DEFAULT '0',
+  `match_points` decimal(10,2) DEFAULT '0.00',
+  `tokenAddress` varchar(256) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `match_key_3` (`match_key`,`player_key`,`sport_type`),
+  UNIQUE KEY `unique_match_player` (`match_key`,`player_key`)
+);

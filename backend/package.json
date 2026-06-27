@@ -1,0 +1,27 @@
+{
+  "name": "fanpick-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "sync": "node src/workers/chainSyncWorker.js"
+  },
+  "dependencies": {
+    "@apollo/client": "^4.2.2",
+    "@privy-io/node": "^0.15.0",
+    "axios": "^1.18.0",
+    "dotenv": "^16.6.1",
+    "ethers": "^6.16.0",
+    "express": "^4.22.2",
+    "graphql": "^16.14.1",
+    "mysql2": "^3.22.4",
+    "nanoid": "^5.1.11",
+    "node-fetch": "^3.3.2",
+    "svix": "^1.95.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

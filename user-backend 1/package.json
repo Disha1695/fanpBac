@@ -1,0 +1,26 @@
+{
+  "name": "fanplay-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo \"No build step needed for pure JS\""
+  },
+  "dependencies": {
+    "@biconomy/abstractjs": "1.1.21",
+    "@privy-io/server-auth": "1.32.5",
+    "cors": "2.8.6",
+    "crypto-js": "4.2.0",
+    "dotenv": "17.2.4",
+    "ethers": "^6.16.0",
+    "express": "5.2.1",
+    "mysql2": "3.17.4",
+    "nodemon": "^3.1.13",
+    "ox": "^0.8.9",
+    "permissionless": "^0.2.57",
+    "swagger-ui-express": "^5.0.1",
+    "viem": "^2.46.2"
+  }
+}

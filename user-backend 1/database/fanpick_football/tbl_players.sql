@@ -1,0 +1,23 @@
+CREATE TABLE `tbl_players` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `pid` bigint NOT NULL,
+  `fullname` varchar(150) NOT NULL,
+  `birthdatetimestamp` bigint NOT NULL,
+  `birthdate` datetime NOT NULL,
+  `nationality_iocid` int NOT NULL,
+  `nationality_name` varchar(100) NOT NULL,
+  `nationality_ioc` varchar(10) DEFAULT NULL,
+  `positiontype` varchar(5) NOT NULL,
+  `positionname` varchar(50) NOT NULL,
+  `height` int DEFAULT NULL,
+  `weight` int DEFAULT NULL,
+  `foot` varchar(20) DEFAULT NULL,
+  `twitter` varchar(255) DEFAULT NULL,
+  `facebook` varchar(255) DEFAULT NULL,
+  `fantasy_player_rating` int DEFAULT NULL,
+  `tokenAddress` varchar(256) DEFAULT NULL,
+  `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_pid` (`pid`)
+);
